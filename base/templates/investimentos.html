@@ -1,0 +1,62 @@
+<html>
+  <head>
+    <title>Meus Investimentos</title>
+
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+
+        tr:hover {
+            background-color: #e7f3ff;
+            transition: 0.2s;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>Meus Investimentos</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Tipo</th>
+                <th>Risco</th>
+                <th>Valor Investido</th>
+                <th>Rentabilidade</th>
+                <th>Vencimento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for investimento in investimentos %}
+            <tr>
+                <td>{{ investimento.nome }}</td>
+                <td>{{ investimento.tipo }}</td>
+                <td>{{ investimento.risco }}</td>
+                <td>{{ investimento.valor_investido }}</td>
+                <td>{{ investimento.rentabilidade }}</td>
+                <td>{{ investimento.vencimento }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  </body>
+</html>
