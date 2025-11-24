@@ -1,3 +1,6 @@
+{% extends "base/raiz.html" %}
+
+{% block content %}
 <html>
   <head>
     <title>Minhas Finanças</title>
@@ -52,9 +55,12 @@
                 <td>{{ transacao.valor }}</td>
                 <td>{{ transacao.data }}</td>
                 <td>{{ transacao.categoria }}</td>
+                <td><a href="{% url 'att_transacao' transacao.pk %}">Editar</a></td>
+                <td><a href="{% url 'deletar_transacao' transacao.pk %}">Excluir</a></td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
   </body>
 </html>
+{% endblock %}

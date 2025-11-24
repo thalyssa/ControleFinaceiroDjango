@@ -1,3 +1,6 @@
+{% extends "base/raiz.html" %}
+
+{% block content %}
 <html>
   <head>
     <title>Meus Investimentos</title>
@@ -54,9 +57,12 @@
                 <td>{{ investimento.valor_investido }}</td>
                 <td>{{ investimento.rentabilidade }}</td>
                 <td>{{ investimento.vencimento }}</td>
+                <td><a href="{% url 'att_investimento' investimento.pk %}">Editar</a></td>
+                <td><a href="{% url 'deletar_investimento' investimento.pk %}">Excluir</a></td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
   </body>
 </html>
+{% endblock %}
