@@ -9,6 +9,8 @@
 
 <div id="container" style="width: 75%;">
     <canvas id="financas-chart" data-url="{% url 'chart' %}"></canvas>
+    <br>
+    <canvas id="investimentos-chart" data-url="{% url 'chartInvestimentos' %}"></canvas>
   </div>
 
   <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
@@ -42,6 +44,42 @@
               title: {
                 display: true,
                 text: 'Despesas e receitas por categoria'
+              }
+            }
+          });
+
+        }
+      });
+
+    });
+
+    $(function () {
+
+      var $investimentosChart = $("#investimentos-chart");
+      $.ajax({
+        url: $investimentosChart.data("url"),
+        success: function (data) {
+
+          var ctx = $investimentosChart[0].getContext("2d");
+
+          new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: data.labels,
+              datasets: [{
+                label: 'Valor investido',
+                backgroundColor: 'purple',
+                data: data.data
+              }]          
+            },
+            options: {
+              responsive: true,
+              legend: {
+                position: 'top',
+              },
+              title: {
+                display: true,
+                text: 'Investimentos por risco'
               }
             }
           });
